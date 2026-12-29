@@ -249,7 +249,7 @@ export default function HomePage() {
         <section className="section" id="training">
           <div className="section-head">
             <div>
-              <span className="section-kicker">01 • Coding Academy</span>
+              <span className="section-kicker">01 • Junior Code Wizards — Kids Programming Bootcamp</span>
               <h2>Training Programs by Age Group</h2>
             </div>
             <div className="cert-pill">🏅 Verified Certificate on Completion</div>
