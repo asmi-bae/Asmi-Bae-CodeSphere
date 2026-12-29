@@ -131,7 +131,7 @@ export default function HomePage() {
           <div className="hero-content">
             <span className="pill">CODE • CREATE • EMPOWER</span>
             <h1>
-              Build Your Next Project with{" "}
+              Turn Bold Ideas into Real Code at{" "}
               <span className="gradient-text">Asmi Bae CodeSphere</span>
             </h1>
             <p className="role-line">
