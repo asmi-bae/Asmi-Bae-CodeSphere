@@ -5,55 +5,78 @@ import SphereCanvas from "@/components/SphereCanvas";
 import TiltCard from "@/components/TiltCard";
 
 type Category = "all" | "web" | "llm" | "cv";
-type InquiryMode = "project" | "course";
 
 const AGE_TRACKS = [
   {
     age: "7–10 Years",
     level: "Junior Explorers",
-    focus: "Visual logic, Scratch games, creative storytelling, and fun problem-solving.",
-    badge: "Beginner Friendly",
+    badge: "Beginner • 🏅 Certificate",
+    duration: "8 Weeks • 2 Classes/Week",
+    subjects: [
+      "Block Coding & Logic (Scratch)",
+      "Interactive Stories & 2D Mini-Games",
+      "Creative Digital Math & Loops",
+      "Guided Mini Showcase Project",
+    ],
   },
   {
     age: "12–14 Years",
     level: "Young Builders",
-    focus: "Python fundamentals, HTML/CSS web pages, and interactive mini-projects.",
-    badge: "Foundation",
+    badge: "Foundation • 🏅 Certificate",
+    duration: "10 Weeks • 2 Classes/Week",
+    subjects: [
+      "Python Programming Fundamentals",
+      "HTML5 & CSS3 Web Design",
+      "Logical Thinking & Problem Solving",
+      "Personal Portfolio Page Project",
+    ],
   },
   {
     age: "14–16 Years",
     level: "Teen Innovators",
-    focus: "JavaScript, modern React/Next.js websites, and real-world coding challenges.",
-    badge: "Intermediate",
+    badge: "Intermediate • 🏅 Certificate",
+    duration: "12 Weeks • 2 Classes/Week",
+    subjects: [
+      "Modern JavaScript (ES6+) & DOM",
+      "React & Next.js Frontend Basics",
+      "Git, GitHub & Version Control",
+      "Real-World Interactive Web App",
+    ],
   },
   {
     age: "18–20 Years",
     level: "Pro & University Track",
-    focus: "AI/ML, LLMs, RAG pipelines, FastAPI, Docker, and full-stack capstone builds.",
-    badge: "Career & Capstone",
+    badge: "Career & Capstone • 🏅 Certificate",
+    duration: "12 Weeks • Project-Based",
+    subjects: [
+      "Python for AI & Machine Learning",
+      "LLMs, RAG & Multi-Agent Systems",
+      "FastAPI REST APIs & Docker",
+      "Full-Stack Capstone & Interview Prep",
+    ],
   },
 ];
 
 const SERVICES = [
   {
-    title: "💻 Custom Software & Web",
+    title: "💻 Custom Web & Software",
     desc: "Full-stack web apps (Next.js, React, FastAPI), business sites, and REST APIs built to spec.",
-    tag: "Project Build",
+    tag: "Custom Build",
   },
   {
     title: "🧠 AI, ML & LLM Systems",
     desc: "Multi-tool AI agents, computer vision models, and Dockerized AI deployments.",
-    tag: "Project Build",
+    tag: "Applied AI",
   },
   {
     title: "🎓 University & Capstone",
     desc: "End-to-end semester/capstone projects with clean code, documentation, and walkthroughs.",
-    tag: "Student Build",
+    tag: "Academic Build",
   },
   {
-    title: "📚 Guided Coding Courses",
-    desc: "Structured age-group coding tracks (7–20 yrs) with hands-on mentorship and real projects.",
-    tag: "Course Enrollment",
+    title: "🚀 Rapid MVP Prototypes",
+    desc: "Turn startup or hackathon ideas into working, demo-ready applications fast.",
+    tag: "Prototyping",
   },
 ];
 
@@ -99,17 +122,22 @@ const PROJECTS = [
 export default function HomePage() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [filter, setFilter] = useState<Category>("all");
-  const [inquiryMode, setInquiryMode] = useState<InquiryMode>("project");
 
-  // Shared Form State
-  const [clientName, setClientName] = useState("");
-  const [clientEmail, setClientEmail] = useState("");
+  // 1. Separate Project Request Form State
+  const [projName, setProjName] = useState("");
+  const [projEmail, setProjEmail] = useState("");
   const [projectType, setProjectType] = useState("AI / ML / LLM Project");
-  const [ageGroup, setAgeGroup] = useState("18–20 Years (Pro & University Track)");
   const [timeline, setTimeline] = useState("1–2 Weeks");
+  const [projDetails, setProjDetails] = useState("");
+  const [projStatus, setProjStatus] = useState("");
+
+  // 2. Separate Course Enrollment Form State
+  const [studentName, setStudentName] = useState("");
+  const [studentEmail, setStudentEmail] = useState("");
+  const [ageGroup, setAgeGroup] = useState("18–20 Years (Pro & University Track)");
   const [schedule, setSchedule] = useState("Weekend Batch");
-  const [details, setDetails] = useState("");
-  const [requestStatus, setRequestStatus] = useState("");
+  const [learningGoal, setLearningGoal] = useState("");
+  const [courseStatus, setCourseStatus] = useState("");
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
@@ -118,37 +146,40 @@ export default function HomePage() {
   };
 
   const enrollInTrack = (age: string, level: string) => {
-    setInquiryMode("course");
     setAgeGroup(`${age} (${level})`);
-    setRequestStatus("");
-    document.getElementById("request")?.scrollIntoView({ behavior: "smooth" });
+    setCourseStatus("");
+    document.getElementById("enroll-course")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const visibleProjects =
     filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleProjectSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const isCourse = inquiryMode === "course";
-    const subjectText = isCourse
-      ? `[CodeSphere Course Enrollment] ${ageGroup} — ${clientName}`
-      : `[CodeSphere Project Request] ${projectType} — ${clientName}`;
-    const bodyText = isCourse
-      ? `Name: ${clientName}\nEmail: ${clientEmail}\nAge Track: ${ageGroup}\nPreferred Schedule: ${schedule}\n\nLearning Goals:\n${details}`
-      : `Name: ${clientName}\nEmail: ${clientEmail}\nProject Type: ${projectType}\nTimeline: ${timeline}\n\nProject Details:\n${details}`;
-
+    const subject = `[CodeSphere Project Request] ${projectType} — ${projName}`;
+    const body = `Name: ${projName}\nEmail: ${projEmail}\nProject Type: ${projectType}\nTimeline: ${timeline}\n\nProject Details:\n${projDetails}`;
     window.open(
-      `mailto:rahmanasmita24@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`,
+      `mailto:rahmanasmita24@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
       "_blank"
     );
-    setRequestStatus(
-      isCourse
-        ? `Thanks, ${clientName.trim()}! Your enrollment request for ${ageGroup} is ready to send.`
-        : `Thanks, ${clientName.trim()}! Your ${projectType} request is ready to send.`
+    setProjStatus(`Thanks, ${projName.trim()}! Your ${projectType} request is ready to send.`);
+    setProjName("");
+    setProjEmail("");
+    setProjDetails("");
+  };
+
+  const handleCourseSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const subject = `[CodeSphere Course Enrollment] ${ageGroup} — ${studentName}`;
+    const body = `Student / Parent Name: ${studentName}\nEmail: ${studentEmail}\nAge Group: ${ageGroup}\nPreferred Schedule: ${schedule}\n\nLearning Goals:\n${learningGoal}`;
+    window.open(
+      `mailto:rahmanasmita24@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      "_blank"
     );
-    setClientName("");
-    setClientEmail("");
-    setDetails("");
+    setCourseStatus(`Thanks, ${studentName.trim()}! Your enrollment for ${ageGroup} is ready to send.`);
+    setStudentName("");
+    setStudentEmail("");
+    setLearningGoal("");
   };
 
   return (
@@ -163,10 +194,11 @@ export default function HomePage() {
           </span>
         </a>
         <nav className="nav-links">
-          <a href="#tracks">Courses</a>
+          <a href="#training">Training</a>
           <a href="#services">Services</a>
           <a href="#projects">Projects</a>
-          <a href="#request">Get Started</a>
+          <a href="#request-project">Order Project</a>
+          <a href="#enroll-course">Enroll Course</a>
           <button onClick={toggleTheme} className="theme-btn" aria-label="Toggle theme">
             {theme === "dark" ? "☀️" : "🌙"}
           </button>
@@ -187,21 +219,13 @@ export default function HomePage() {
             </p>
             <p className="subtitle">
               Need a custom AI, web, or capstone project built—or want to enroll in our
-              age-tailored coding courses? Choose your path and connect with us today.
+              age-tailored coding courses? Choose your path below.
             </p>
             <div className="hero-actions">
-              <a
-                href="#request"
-                onClick={() => setInquiryMode("project")}
-                className="btn btn-primary"
-              >
+              <a href="#request-project" className="btn btn-primary">
                 Request a Project
               </a>
-              <a
-                href="#tracks"
-                onClick={() => setInquiryMode("course")}
-                className="btn btn-outline"
-              >
+              <a href="#enroll-course" className="btn btn-outline">
                 Enroll in a Course
               </a>
             </div>
@@ -221,12 +245,16 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Age-Segmented Coding Courses */}
-        <section className="section" id="tracks">
+        {/* 1. Training / Coding Courses by Age Group */}
+        <section className="section" id="training">
           <div className="section-head">
-            <h2>Coding Courses by Age Group</h2>
+            <div>
+              <span className="section-kicker">01 • Coding Academy</span>
+              <h2>Training Programs by Age Group</h2>
+            </div>
+            <div className="cert-pill">🏅 Verified Certificate on Completion</div>
           </div>
-          <div className="skills-grid">
+          <div className="tracks-grid">
             {AGE_TRACKS.map((track) => (
               <TiltCard key={track.age} maxTilt={10}>
                 <div className="skill-box track-box">
@@ -234,24 +262,37 @@ export default function HomePage() {
                   <h4>
                     {track.age} — {track.level}
                   </h4>
-                  <p>{track.focus}</p>
+                  <p className="track-duration">{track.duration}</p>
+                  <ul className="subject-list">
+                    {track.subjects.map((subj) => (
+                      <li key={subj}>✓ {subj}</li>
+                    ))}
+                  </ul>
                   <button
                     type="button"
                     className="track-select-btn"
                     onClick={() => enrollInTrack(track.age, track.level)}
                   >
-                    Enroll ({track.age}) →
+                    Enroll in {track.age} →
                   </button>
                 </div>
               </TiltCard>
             ))}
           </div>
+          <div className="cert-banner">
+            <strong>🏅 Official Course Completion Certificate:</strong> Every student who completes their
+            age-group modules and final project receives a verified <strong>Asmi Bae CodeSphere</strong>{" "}
+            certificate to showcase on LinkedIn, GitHub, and academic portfolios.
+          </div>
         </section>
 
-        {/* Services */}
+        {/* 2. Project Building Services */}
         <section className="section" id="services">
           <div className="section-head">
-            <h2>Projects &amp; Training Services</h2>
+            <div>
+              <span className="section-kicker">02 • Custom Development</span>
+              <h2>Project Building Services</h2>
+            </div>
           </div>
           <div className="skills-grid">
             {SERVICES.map((item) => (
@@ -266,10 +307,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Featured Projects */}
+        {/* 3. Featured Projects */}
         <section className="section" id="projects">
           <div className="section-head">
-            <h2>Featured Projects</h2>
+            <div>
+              <span className="section-kicker">03 • Portfolio</span>
+              <h2>Featured Projects</h2>
+            </div>
             <div className="filter-bar" role="tablist" aria-label="Project categories">
               {(
                 [
@@ -316,26 +360,105 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Dual Action Hub: Project Request OR Course Enrollment */}
-        <section className="section contact-section" id="request">
+        {/* 4A. Separate Section: Request a Custom Project */}
+        <section className="section" id="request-project">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">04 • For Clients &amp; Students</span>
+              <h2>Commission a Custom Project</h2>
+            </div>
+          </div>
           <div className="contact-grid">
             <TiltCard maxTilt={8}>
               <div className="contact-info-card">
-                <h2>Work or Learn with Us</h2>
+                <h3>🛠️ Have a Project Idea?</h3>
                 <p className="muted-text">
-                  Commission a custom project or enroll in an age-guided coding course with direct mentorship.
+                  Whether it&apos;s a university capstone, AI/ML model, or full-stack web app, we build clean, documented, demo-ready software for you.
                 </p>
                 <ol className="process-steps">
                   <li>
-                    <strong>1. Choose Your Goal:</strong> Select &ldquo;Request a Project&rdquo; or &ldquo;Enroll in a Course&rdquo;.
+                    <strong>1. Submit Requirements:</strong> Tell us your topic, tech stack, and deadline.
                   </li>
                   <li>
-                    <strong>2. Share Details:</strong> Pick your project type or age group (7–10, 12–14, 14–16, 18–20).
+                    <strong>2. Architecture &amp; Quote:</strong> We confirm the scope and timeline.
                   </li>
                   <li>
-                    <strong>3. Start Building:</strong> Get a clear roadmap, GitHub deliverables, or live sessions.
+                    <strong>3. Build &amp; Walkthrough:</strong> Receive GitHub code + full explanation.
                   </li>
                 </ol>
+              </div>
+            </TiltCard>
+
+            <TiltCard maxTilt={8}>
+              <div className="contact-card">
+                <h3>Project Request Form</h3>
+                <form onSubmit={handleProjectSubmit} className="contact-form">
+                  <input
+                    type="text"
+                    placeholder="Your Name"
+                    value={projName}
+                    onChange={(e) => setProjName(e.target.value)}
+                    required
+                  />
+                  <input
+                    type="email"
+                    placeholder="Your Email"
+                    value={projEmail}
+                    onChange={(e) => setProjEmail(e.target.value)}
+                    required
+                  />
+                  <select
+                    value={projectType}
+                    onChange={(e) => setProjectType(e.target.value)}
+                    aria-label="Project Type"
+                  >
+                    <option value="AI / ML / LLM Project">AI / ML / LLM Project</option>
+                    <option value="Full-Stack Web Application">Full-Stack Web Application</option>
+                    <option value="University / Capstone Project">University / Capstone Project</option>
+                  </select>
+                  <select
+                    value={timeline}
+                    onChange={(e) => setTimeline(e.target.value)}
+                    aria-label="Target Timeline"
+                  >
+                    <option value="Urgent (3–5 Days)">Urgent (3–5 Days)</option>
+                    <option value="1–2 Weeks">1–2 Weeks</option>
+                    <option value="1 Month+">1 Month+</option>
+                  </select>
+                  <textarea
+                    rows={3}
+                    placeholder="Describe your project requirements, dataset, or deadline..."
+                    value={projDetails}
+                    onChange={(e) => setProjDetails(e.target.value)}
+                    required
+                  />
+                  <button type="submit" className="btn btn-primary">
+                    Submit Project Request
+                  </button>
+                  <p className="form-status" aria-live="polite">
+                    {projStatus}
+                  </p>
+                </form>
+              </div>
+            </TiltCard>
+          </div>
+        </section>
+
+        {/* 4B. Separate Section: Enroll in a Coding Course */}
+        <section className="section" id="enroll-course">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">05 • Coding Enrollment</span>
+              <h2>Enroll in a Coding Course</h2>
+            </div>
+          </div>
+          <div className="contact-grid">
+            <TiltCard maxTilt={8}>
+              <div className="contact-info-card">
+                <h3>🎓 Learn Step-by-Step</h3>
+                <p className="muted-text">
+                  Structured, age-tailored coding classes for school, college, and university learners—from Scratch &amp; Python to Next.js &amp; AI.
+                </p>
                 <ul className="contact-list">
                   <li>
                     📧 <strong>Email:</strong>{" "}
@@ -366,100 +489,53 @@ export default function HomePage() {
 
             <TiltCard maxTilt={8}>
               <div className="contact-card">
-                <div className="mode-tabs" role="tablist">
-                  <button
-                    type="button"
-                    className={`mode-tab ${inquiryMode === "project" ? "active" : ""}`}
-                    onClick={() => setInquiryMode("project")}
-                  >
-                    🛠️ Request a Project
-                  </button>
-                  <button
-                    type="button"
-                    className={`mode-tab ${inquiryMode === "course" ? "active" : ""}`}
-                    onClick={() => setInquiryMode("course")}
-                  >
-                    🎓 Enroll in a Course
-                  </button>
-                </div>
-
-                <form onSubmit={handleSubmit} className="contact-form">
+                <h3>Course Enrollment Form</h3>
+                <form onSubmit={handleCourseSubmit} className="contact-form">
                   <input
                     type="text"
-                    placeholder="Your Name"
-                    value={clientName}
-                    onChange={(e) => setClientName(e.target.value)}
+                    placeholder="Student / Parent Name"
+                    value={studentName}
+                    onChange={(e) => setStudentName(e.target.value)}
                     required
                   />
                   <input
                     type="email"
                     placeholder="Your Email"
-                    value={clientEmail}
-                    onChange={(e) => setClientEmail(e.target.value)}
+                    value={studentEmail}
+                    onChange={(e) => setStudentEmail(e.target.value)}
                     required
                   />
-
-                  {inquiryMode === "project" ? (
-                    <>
-                      <select
-                        value={projectType}
-                        onChange={(e) => setProjectType(e.target.value)}
-                        aria-label="Project Type"
-                      >
-                        <option value="AI / ML / LLM Project">AI / ML / LLM Project</option>
-                        <option value="Full-Stack Web Application">Full-Stack Web Application</option>
-                        <option value="University / Capstone Project">University / Capstone Project</option>
-                      </select>
-                      <select
-                        value={timeline}
-                        onChange={(e) => setTimeline(e.target.value)}
-                        aria-label="Target Timeline"
-                      >
-                        <option value="Urgent (3–5 Days)">Urgent (3–5 Days)</option>
-                        <option value="1–2 Weeks">1–2 Weeks</option>
-                        <option value="1 Month+">1 Month+</option>
-                      </select>
-                    </>
-                  ) : (
-                    <>
-                      <select
-                        value={ageGroup}
-                        onChange={(e) => setAgeGroup(e.target.value)}
-                        aria-label="Age Group"
-                      >
-                        <option value="7–10 Years (Junior Explorers)">7–10 Years (Junior Explorers)</option>
-                        <option value="12–14 Years (Young Builders)">12–14 Years (Young Builders)</option>
-                        <option value="14–16 Years (Teen Innovators)">14–16 Years (Teen Innovators)</option>
-                        <option value="18–20 Years (Pro & University Track)">18–20 Years (Pro & University Track)</option>
-                      </select>
-                      <select
-                        value={schedule}
-                        onChange={(e) => setSchedule(e.target.value)}
-                        aria-label="Preferred Schedule"
-                      >
-                        <option value="Weekend Batch">Weekend Batch</option>
-                        <option value="Weekday Evening">Weekday Evening</option>
-                        <option value="1-on-1 Mentorship">1-on-1 Mentorship</option>
-                      </select>
-                    </>
-                  )}
-
+                  <select
+                    value={ageGroup}
+                    onChange={(e) => setAgeGroup(e.target.value)}
+                    aria-label="Age Group"
+                  >
+                    <option value="7–10 Years (Junior Explorers)">7–10 Years (Junior Explorers)</option>
+                    <option value="12–14 Years (Young Builders)">12–14 Years (Young Builders)</option>
+                    <option value="14–16 Years (Teen Innovators)">14–16 Years (Teen Innovators)</option>
+                    <option value="18–20 Years (Pro & University Track)">18–20 Years (Pro & University Track)</option>
+                  </select>
+                  <select
+                    value={schedule}
+                    onChange={(e) => setSchedule(e.target.value)}
+                    aria-label="Preferred Schedule"
+                  >
+                    <option value="Weekend Batch">Weekend Batch</option>
+                    <option value="Weekday Evening">Weekday Evening</option>
+                    <option value="1-on-1 Mentorship">1-on-1 Mentorship</option>
+                  </select>
                   <textarea
-                    rows={4}
-                    placeholder={
-                      inquiryMode === "project"
-                        ? "Describe your project requirements, dataset, or deadline..."
-                        : "Share student's current level, interests, or questions..."
-                    }
-                    value={details}
-                    onChange={(e) => setDetails(e.target.value)}
+                    rows={3}
+                    placeholder="Share student's current level, interests, or questions..."
+                    value={learningGoal}
+                    onChange={(e) => setLearningGoal(e.target.value)}
                     required
                   />
                   <button type="submit" className="btn btn-primary">
-                    {inquiryMode === "project" ? "Submit Project Request" : "Submit Course Enrollment"}
+                    Submit Course Enrollment
                   </button>
                   <p className="form-status" aria-live="polite">
-                    {requestStatus}
+                    {courseStatus}
                   </p>
                 </form>
               </div>
