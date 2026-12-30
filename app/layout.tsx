@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Asmi Bae CodeSphere — Asmita Rahman | 3D AI & Software Portfolio",
+  title: "Asmi CodeSphere — Asmita Rahman | 3D AI & Software Portfolio",
   description:
     "Asmita Rahman (CSE Student, DIU) — AI & Machine Learning, Software Development, Coding Education, and Tech Innovation.",
   icons: {

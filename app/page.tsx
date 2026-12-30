@@ -188,9 +188,9 @@ export default function HomePage() {
 
       <header className="navbar">
         <a href="#" className="brand">
-          <img src="/logo.png" alt="Asmi Bae CodeSphere Logo" className="nav-logo" />
+          <img src="/logo.png" alt="Asmi CodeSphere Logo" className="nav-logo" />
           <span>
-            Asmi Bae <strong className="cyan-accent">CodeSphere</strong>
+            ASMI <strong className="cyan-accent">CodeSphere</strong>
           </span>
         </a>
         <nav className="nav-links">
@@ -212,7 +212,7 @@ export default function HomePage() {
             <span className="pill">CODE • CREATE • EMPOWER</span>
             <h1>
               Turn Bold Ideas into Real Code at{" "}
-              <span className="gradient-text">Asmi Bae CodeSphere</span>
+              <span className="gradient-text">Asmi CodeSphere</span>
             </h1>
             <p className="role-line">
               Led by <strong>Asmita Rahman</strong> (CSE Student, DIU) • Project Studio &amp; Coding Academy
@@ -237,7 +237,7 @@ export default function HomePage() {
               <div className="orbit-ring orbit-2" />
               <TiltCard maxTilt={18}>
                 <div className="logo-card-3d">
-                  <img src="/logo.png" alt="Asmi Bae CodeSphere Logo" className="hero-logo" />
+                  <img src="/logo.png" alt="Asmi CodeSphere Logo" className="hero-logo" />
                   <p className="dream-tag">Dream • Code • Create</p>
                 </div>
               </TiltCard>
@@ -281,7 +281,7 @@ export default function HomePage() {
           </div>
           <div className="cert-banner">
             <strong>🏅 Official Course Completion Certificate:</strong> Every student who completes their
-            age-group modules and final project receives a verified <strong>Asmi Bae CodeSphere</strong>{" "}
+            age-group modules and final project receives a verified <strong>Asmi CodeSphere</strong>{" "}
             certificate to showcase on LinkedIn, GitHub, and academic portfolios.
           </div>
         </section>
@@ -545,7 +545,7 @@ export default function HomePage() {
       </main>
 
       <footer className="footer">
-        <p>© {new Date().getFullYear()} Asmi Bae CodeSphere • Asmita Rahman (CSE Student, DIU)</p>
+        <p>© {new Date().getFullYear()} Asmi CodeSphere • Asmita Rahman (CSE Student, DIU)</p>
       </footer>
     </>
   );

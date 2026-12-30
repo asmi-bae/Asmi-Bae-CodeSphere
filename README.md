@@ -1,8 +1,8 @@
-# Asmi Bae CodeSphere — 3D Next.js Portfolio & Coding Academy
+# Asmi CodeSphere — 3D Next.js Portfolio & Coding Academy
 
-🌐 **Live Website:** [https://asmi-bae-codesphere.vercel.app/](https://asmi-bae-codesphere.vercel.app/)
+🌐 **Live Website:** [https://asmi-codesphere.vercel.app/](https://asmi-codesphere.vercel.app/)
 
-Interactive 3D Next.js platform for **Asmita Rahman** (CSE Student, DIU) and **Asmi Bae CodeSphere** (`CODE • CREATE • EMPOWER`) — featuring **Junior Code Wizards — Kids Programming Bootcamp** (age-segmented coding courses for 7–10, 12–14, 14–16, and 18–20 years with verified certificates) and **Custom Project Building Services**.
+Interactive 3D Next.js platform for **Asmita Rahman** (CSE Student, DIU) and **Asmi CodeSphere** (`CODE • CREATE • EMPOWER`) — featuring **Junior Code Wizards — Kids Programming Bootcamp** (age-segmented coding courses for 7–10, 12–14, 14–16, and 18–20 years with verified certificates) and **Custom Project Building Services**.
 
 ## Features
 - **Live 3D Neural Sphere Canvas (`components/SphereCanvas.tsx`):** 60fps 3D Fibonacci particle sphere with mouse-reactive parallax.
